@@ -1,0 +1,23 @@
+[Unit]
+Description=Digesto Juridico HCD San Vicente - API (.NET 10)
+After=network-online.target mariadb.service
+Wants=network-online.target mariadb.service
+
+[Service]
+Type=simple
+User=digesto
+Group=digesto
+WorkingDirectory=/opt/digesto-san-vicente
+EnvironmentFile=/opt/digesto-san-vicente/.env
+ExecStart=/usr/bin/dotnet /opt/digesto-san-vicente/publish/api/DigestoSanVicente.Api.dll
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+SyslogIdentifier=digesto-api
+
+# Endurecimiento básico del servicio
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

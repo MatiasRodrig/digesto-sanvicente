@@ -1,0 +1,6 @@
+@DigestoSanVicente.Api_HostAddress = http://localhost:5139
+
+GET {{DigestoSanVicente.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

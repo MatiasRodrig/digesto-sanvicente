@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DigestoSanVicente.Api/DigestoSanVicente.Api.csproj" />
+  <Project Path="DigestoSanVicente.Tests/DigestoSanVicente.Tests.csproj" />
+</Solution>

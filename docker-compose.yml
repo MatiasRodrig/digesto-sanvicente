@@ -1,0 +1,21 @@
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: digesto-san-vicente-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: digesto_san_vicente
+      MARIADB_ROOT_PASSWORD: digesto_root
+      MARIADB_USER: digesto
+      MARIADB_PASSWORD: digesto_pass
+      TZ: America/Argentina/Buenos_Aires
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed_ordenanzas.sql:/docker-entrypoint-initdb.d/02-seed_ordenanzas.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --ft-min-word-len=3
+
+volumes:
+  mariadb_data:

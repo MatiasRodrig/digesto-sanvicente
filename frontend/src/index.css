@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --sv-navy: #10247a;
+  --sv-navy-dark: #0b1a59;
+  --sv-ink: #0f1e65;
+  --sv-slate: #49596c;
+  --sv-dark-slate: #192a3d;
+  --sv-cyan: #18b1e0;
+  --sv-cyan-hover: #1499c2;
+  --sv-bg: #FAFBFC;
+  --sv-surface: #f2f5f7;
+  --sv-border: #e1e8ed;
+  --sv-white: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: 'Kanit', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--sv-bg);
+    color: var(--sv-ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--sv-slate);
+    line-height: 1.35;
+  }
+
+  ::selection {
+    background-color: var(--sv-navy);
+    color: #ffffff;
+  }
+}
+
+.sv-container {
+  width: 100%;
+  max-width: 1290px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sv-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.sv-card-shadow {
+  box-shadow: 0 8px 24px -10px rgba(16, 36, 122, 0.12);
+}
+
+.sv-nav-shadow {
+  box-shadow: 0 10px 20px rgba(44, 62, 80, 0.06);
+}
+
+.sv-dropdown-shadow {
+  box-shadow: 0 10px 20px rgba(41, 51, 61, 0.14);
+}
+
+/* Contenido editorial HTML cargado desde la administración */
+.sv-rich-content {
+  color: var(--sv-ink);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.sv-rich-content h2 {
+  color: var(--sv-navy);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.sv-rich-content h3 {
+  color: var(--sv-navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.sv-rich-content p {
+  margin-bottom: 1rem;
+}
+
+.sv-rich-content ul,
+.sv-rich-content ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.sv-rich-content ul {
+  list-style-type: disc;
+}
+
+.sv-rich-content ol {
+  list-style-type: decimal;
+}
+
+.sv-rich-content li {
+  margin-bottom: 0.35rem;
+}
+
+.sv-rich-content a {
+  color: var(--sv-cyan);
+  text-decoration: underline;
+}
+
+.sv-rich-content blockquote {
+  border-left: 4px solid var(--sv-cyan);
+  background-color: var(--sv-surface);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 6px 6px 0;
+  color: var(--sv-slate);
+}
+
+.sv-rich-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.sv-rich-content th,
+.sv-rich-content td {
+  border: 1px solid var(--sv-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.sv-rich-content th {
+  background-color: var(--sv-surface);
+  color: var(--sv-navy);
+  font-weight: 700;
+}
