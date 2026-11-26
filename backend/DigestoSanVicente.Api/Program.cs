@@ -15,6 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 2; // Soporta Cloudflare Tunnel -> Nginx -> API
 });
 
 builder.Services.Configure<DigestoOptions>(builder.Configuration.GetSection("Digesto"));
